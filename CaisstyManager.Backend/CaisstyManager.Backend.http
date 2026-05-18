@@ -1,0 +1,6 @@
+@CaisstyManager.Backend_HostAddress = http://localhost:5139
+
+GET {{CaisstyManager.Backend_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

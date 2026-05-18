@@ -1,0 +1,95 @@
+@page "/societes/edit/{id:int}"
+@using MonAppFrontend.DTO
+@using MonAppFrontend.Services
+@inject ISocieteApiService SocieteService
+@inject NavigationManager Navigation
+
+<PageTitle>Modifier une société</PageTitle>
+
+<h3>Modifier la société</h3>
+
+@if (isLoading)
+{
+    <p><em>Chargement...</em></p>
+}
+else
+{
+    <div class="mb-3">
+        <label class="form-label">Nom :</label>
+        <input type="text" class="form-control" @bind="model.Nom" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Adresse :</label>
+        <input type="text" class="form-control" @bind="model.Adresse" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Téléphone :</label>
+        <input type="text" class="form-control" @bind="model.Telephone" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Email :</label>
+        <input type="email" class="form-control" @bind="model.Email" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Numéro SIRET :</label>
+        <input type="text" class="form-control" @bind="model.NumeroSiret" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Numéro TVA :</label>
+        <input type="text" class="form-control" @bind="model.NumeroTva" />
+    </div>
+
+    <div class="mb-3 form-check">
+        <input type="checkbox" class="form-check-input" @bind="model.IsActive" />
+        <label class="form-check-label">Actif</label>
+    </div>
+
+    <button class="btn btn-primary" @onclick="Update">Enregistrer</button>
+    <button class="btn btn-secondary" @onclick="Cancel">Annuler</button>
+}
+
+@code {
+    [Parameter] public int id { get; set; }
+
+    private UpdateSocieteDTO model = new();
+    private bool isLoading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var societe = await SocieteService.GetByIdAsync(id);
+        if (societe != null)
+        {
+            model = new UpdateSocieteDTO
+            {
+                Id = societe.Id,
+                Nom = societe.Nom,
+                Adresse = societe.Adresse,
+                Telephone = societe.Telephone,
+                Email = societe.Email,
+                NumeroSiret = societe.NumeroSiret,
+                NumeroTva = societe.NumeroTva,
+                IsActive = societe.IsActive
+            };
+        }
+        isLoading = false;
+    }
+
+    private async Task Update()
+    {
+        var result = await SocieteService.UpdateAsync(model);
+        if (result != null)
+        {
+            Navigation.NavigateTo("/societes");
+        }
+    }
+
+    private void Cancel()
+    {
+        Navigation.NavigateTo("/societes");
+    }
+}

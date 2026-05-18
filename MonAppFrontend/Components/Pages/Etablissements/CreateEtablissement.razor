@@ -1,0 +1,85 @@
+﻿@page "/etablissements/create"
+@using MonAppFrontend.DTO
+@using MonAppFrontend.Services
+@inject IEtablissementApiService EtablissementService
+@inject NavigationManager Navigation
+
+<PageTitle>Ajouter un établissement</PageTitle>
+
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header">
+            <h3>➕ Ajouter un établissement</h3>
+        </div>
+        <div class="card-body">
+            <div class="mb-3">
+                <label class="form-label">Nom :</label>
+                <input type="text" class="form-control" @bind="model.Nom" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Adresse :</label>
+                <input type="text" class="form-control" @bind="model.Adresse" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Téléphone :</label>
+                <input type="text" class="form-control" @bind="model.Telephone" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Email :</label>
+                <input type="email" class="form-control" @bind="model.Email" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">TVA (%) :</label>
+                <input type="number" class="form-control" @bind="model.TVA" step="0.01" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Description :</label>
+                <textarea class="form-control" @bind="model.Description" rows="3"></textarea>
+            </div>
+
+            @if (!string.IsNullOrEmpty(errorMessage))
+            {
+                <div class="alert alert-danger">@errorMessage</div>
+            }
+
+            <button class="btn btn-success" @onclick="Create" disabled="@isLoading">
+                @(isLoading ? "Création..." : "Créer")
+            </button>
+            <button class="btn btn-secondary ms-2" @onclick="Cancel">Annuler</button>
+        </div>
+    </div>
+</div>
+
+@code {
+    private CreateEtablissementDTO model = new();
+    private string errorMessage = string.Empty;
+    private bool isLoading = false;
+
+    private async Task Create()
+    {
+        isLoading = true;
+        errorMessage = string.Empty;
+
+        var result = await EtablissementService.CreateAsync(model);
+        
+        if (result != null)
+        {
+            Navigation.NavigateTo("/etablissements");
+        }
+        else
+        {
+            errorMessage = "Erreur lors de la création";
+            isLoading = false;
+        }
+    }
+
+    private void Cancel()
+    {
+        Navigation.NavigateTo("/etablissements");
+    }
+}

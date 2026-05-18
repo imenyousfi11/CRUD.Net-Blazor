@@ -1,0 +1,60 @@
+@page "/societes/create"
+@using MonAppFrontend.DTO
+@using MonAppFrontend.Services
+@inject ISocieteApiService SocieteService
+@inject NavigationManager Navigation
+
+<PageTitle>Ajouter une société</PageTitle>
+
+<h3>Ajouter une société</h3>
+
+<div class="mb-3">
+    <label class="form-label">Nom :</label>
+    <input type="text" class="form-control" @bind="model.Nom" />
+</div>
+
+<div class="mb-3">
+    <label class="form-label">Adresse :</label>
+    <input type="text" class="form-control" @bind="model.Adresse" />
+</div>
+
+<div class="mb-3">
+    <label class="form-label">Téléphone :</label>
+    <input type="text" class="form-control" @bind="model.Telephone" />
+</div>
+
+<div class="mb-3">
+    <label class="form-label">Email :</label>
+    <input type="email" class="form-control" @bind="model.Email" />
+</div>
+
+<div class="mb-3">
+    <label class="form-label">Numéro SIRET :</label>
+    <input type="text" class="form-control" @bind="model.NumeroSiret" />
+</div>
+
+<div class="mb-3">
+    <label class="form-label">Numéro TVA :</label>
+    <input type="text" class="form-control" @bind="model.NumeroTva" />
+</div>
+
+<button class="btn btn-success" @onclick="Create">Créer</button>
+<button class="btn btn-secondary" @onclick="Cancel">Annuler</button>
+
+@code {
+    private CreateSocieteDTO model = new();
+
+    private async Task Create()
+    {
+        var result = await SocieteService.CreateAsync(model);
+        if (result != null)
+        {
+            Navigation.NavigateTo("/societes");
+        }
+    }
+
+    private void Cancel()
+    {
+        Navigation.NavigateTo("/societes");
+    }
+}

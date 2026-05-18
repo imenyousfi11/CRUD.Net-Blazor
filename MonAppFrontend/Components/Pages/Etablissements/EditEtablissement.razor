@@ -1,0 +1,95 @@
+﻿@page "/etablissements/edit/{id:int}"
+@using MonAppFrontend.DTO
+@using MonAppFrontend.Services
+@inject IEtablissementApiService EtablissementService
+@inject NavigationManager Navigation
+
+<PageTitle>Modifier un établissement</PageTitle>
+
+<h3>Modifier l'établissement</h3>
+
+@if (isLoading)
+{
+    <p><em>Chargement...</em></p>
+}
+else
+{
+    <div class="mb-3">
+        <label class="form-label">Nom :</label>
+        <input type="text" class="form-control" @bind="model.Nom" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Adresse :</label>
+        <input type="text" class="form-control" @bind="model.Adresse" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Téléphone :</label>
+        <input type="text" class="form-control" @bind="model.Telephone" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Email :</label>
+        <input type="email" class="form-control" @bind="model.Email" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">TVA (%) :</label>
+        <input type="number" class="form-control" @bind="model.TVA" step="0.01" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Description :</label>
+        <textarea class="form-control" @bind="model.Description" rows="3"></textarea>
+    </div>
+
+    <div class="mb-3 form-check">
+        <input type="checkbox" class="form-check-input" @bind="model.IsActive" />
+        <label class="form-check-label">Actif</label>
+    </div>
+
+    <button class="btn btn-primary" @onclick="Update">Enregistrer</button>
+    <button class="btn btn-secondary" @onclick="Cancel">Annuler</button>
+}
+
+@code {
+    [Parameter] public int id { get; set; }
+
+    private UpdateEtablissementDTO model = new();
+    private bool isLoading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var etablissement = await EtablissementService.GetByIdAsync(id);
+        if (etablissement != null)
+        {
+            model = new UpdateEtablissementDTO
+            {
+                Id = etablissement.Id,
+                Nom = etablissement.Nom,
+                Adresse = etablissement.Adresse,
+                Telephone = etablissement.Telephone,
+                Email = etablissement.Email,
+                TVA = etablissement.TVA,
+                Description = etablissement.Description,
+                IsActive = etablissement.IsActive
+            };
+        }
+        isLoading = false;
+    }
+
+    private async Task Update()
+    {
+        var result = await EtablissementService.UpdateAsync(model);
+        if (result != null)
+        {
+            Navigation.NavigateTo("/etablissements");
+        }
+    }
+
+    private void Cancel()
+    {
+        Navigation.NavigateTo("/etablissements");
+    }
+}
