@@ -1,0 +1,24 @@
+# 1. Créer le fichier .gitignore
+cat > .gitignore << EOF
+# Visual Studio
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.pfx
+
+# .NET
+**/bin/
+**/obj/
+**/Properties/launchSettings.json
+
+# MAUI
+**/Migrations/
+**/wwwroot/lib/
+
+# Cache
+*.cache
+*.tmp
+*.log
+EOF
